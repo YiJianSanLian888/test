@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无声回响 · 博客首页</title>
+    <!-- 简洁现代，轻量无依赖，纯语义化结构 + 温和极简主义 -->
+    <style>
+        /* 全局重置与变量 —— 柔光底色，呼吸感留白 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #faf9f7;   /* 暖白旧纸 */
+            color: #2c2c2c;
+            line-height: 1.65;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 容器 —— 优雅居中，流动性边界 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        /* 页眉 —— 极简标题 + 轻导航 */
+        .site-header {
+            padding: 40px 0 20px;
+            border-bottom: 1px solid #eae7e0;
+            margin-bottom: 40px;
+        }
+
+        .header-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .blog-title a {
+            font-size: 1.9rem;
+            font-weight: 550;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            color: #1e1e1e;
+            transition: color 0.15s;
+        }
+
+        .blog-title a:hover {
+            color: #6b4f4c;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            color: #6f6b66;
+            margin-top: 6px;
+            font-weight: 350;
+        }
+
+        /* 主导航 —— 无装饰，仅文字呼吸 */
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #4a4642;
+            font-size: 1.05rem;
+            font-weight: 430;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.1s, color 0.1s;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #b35e54;
+            border-bottom-color: #b35e54;
+        }
+
+        /* 主体网格 —— 经典两栏：主内容 + 侧边栏 */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 48px;
+            margin-bottom: 60px;
+        }
+
+        /* 文章卡片 —— 安静、圆润、清晰层次 */
+        .post-card {
+            margin-bottom: 48px;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #7a7570;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .post-category {
+            background-color: #e8e0da;
+            color: #4f4a46;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        .post-category:hover {
+            background-color: #d2c7c0;
+            color: #1e1e1e;
+        }
+
+        .post-date {
+            font-size: 0.85rem;
+            color: #8d8782;
+        }
+
+        .post-title {
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .post-title a {
+            font-size: 1.8rem;
+            font-weight: 550;
+            text-decoration: none;
+            color: #1f1c1a;
+            transition: color 0.15s;
+        }
+
+        .post-title a:hover {
+            color: #b0685a;
+        }
+
+        .post-excerpt {
+            font-size: 1.06rem;
+            color: #3d3a37;
+            margin-bottom: 16px;
+            max-width: 95%;
+        }
+
+        .read-more {
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 480;
+            color: #6e544a;
+            text-decoration: none;
+            border-bottom: 1.5px solid #dcc9c2;
+            padding-bottom: 2px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .read-more:hover {
+            color: #b3422d;
+            border-bottom-color: #b3422d;
+        }
+
+        /* 分割线 —— 空气感 */
+        hr.separator {
+            border: 0;
+            border-top: 1px solid #e3dfd9;
+            margin: 32px 0 40px;
+            width: 70px;
+        }
+
+        /* 侧边栏 —— 温和卡片，无压力 */
+        .sidebar section {
+            background-color: #f5f2ee;
+            border-radius: 20px;
+            padding: 28px 24px;
+            margin-bottom: 36px;
+        }
+
+        .sidebar h2 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: #2a2724;
+            margin-bottom: 20px;
+            border-left: 4px solid #b78c7a;
+            padding-left: 14px;
+        }
+
+        /* 关于小卡片 —— 柔和介绍 */
+        .avatar-placeholder {
+            width: 70px;
+            height: 70px;
+            background: #dccfc6;
+            border-radius: 50%;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b5b53;
+            font-size: 1.8rem;
+        }
+
+        .bio {
+            font-size: 1rem;
+            color: #403c38;
+            margin-bottom: 18px;
+        }
+
+        /* 精选文章列表 —— 干净无符号 */
+        .featured-list {
+            list-style: none;
+        }
+
+        .featured-list li {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed #dcd3cd;
+        }
+
+        .featured-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .featured-list a {
+            text-decoration: none;
+            font-weight: 470;
+            color: #3f3a36;
+            display: block;
+            font-size: 1.06rem;
+            transition: color 0.15s;
+        }
+
+        .featured-list a:hover {
+            color: #b15749;
+        }
+
+        .featured-list small {
+            display: block;
+            font-size: 0.8rem;
+            color: #89807a;
+            margin-top: 5px;
+        }
+
+        /* 标签云 —— 轻盈气囊 */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #e6dfd9;
+            color: #4c4540;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.1s;
+            border: 1px solid transparent;
+        }
+
+        .tag:hover {
+            background: #cfc1b8;
+            color: #25201c;
+            border-color: #b1a198;
+        }
+
+        /* 页脚 —— 归宿感 */
+        .site-footer {
+            margin-top: auto;
+            padding: 32px 0 40px;
+            border-top: 1px solid #e5dfd9;
+            color: #6c6762;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links a {
+            color: #5d554f;
+            text-decoration: none;
+            margin-left: 24px;
+            transition: color 0.1s;
+        }
+
+        .footer-links a:hover {
+            color: #b0483a;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            color: #847c76;
+        }
+
+        /* 移动端适配 —— 始终保持呼吸 */
+        @media (max-width: 820px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .post-title a {
+                font-size: 1.7rem;
+            }
+
+            .site-footer {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .footer-links a {
+                margin-left: 0;
+                margin-right: 20px;
+            }
+        }
+
+        /* 点缀 —— 当前活动页高亮 (首页) */
+        .main-nav .active-page {
+            color: #b35e54;
+            border-bottom-color: #b35e54;
+        }
+
+        /* 辅助阅读 */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 博客头部 品牌 + 导航 -->
+        <header class="site-header">
+            <div class="header-inner">
+                <div>
+                    <h1 class="blog-title"><a href="index.html">无声回响</a></h1>
+                    <div class="tagline">在喧器边缘，写温柔笔记</div>
+                </div>
+                <nav class="main-nav" aria-label="主菜单">
+                    <a href="index.html" class="active-page">首页</a>
+                    <a href="#">文章</a>
+                    <a href="#">关于</a>
+                    <a href="#">订阅</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 主内容区：两栏布局，左文章右侧边栏 -->
+        <div class="content-grid">
+            <main id="main-content">
+                <!-- 第一篇博客文章 (置顶/最新) -->
+                <article class="post-card">
+                    <div class="post-meta">
+                        <a href="#" class="post-category">日常切片</a>
+                        <time class="post-date" datetime="2025-03-12">2025.03.12</time>
+                    </div>
+                    <h2 class="post-title">
+                        <a href="#">雨季的第十三日，与一杯冷泡茶</a>
+                    </h2>
+                    <p class="post-excerpt">
+                        窗台的多肉喝饱了水，鼓成透明的绿。友人从京都寄来玉露，冷泡一整夜，清晨倒出，有海苔与露水的气味。下雨天适合读慢小说，进度停滞，却觉得被赦免。其实并没有人在追赶我们。
+                    </p>
+                    <a href="#" class="read-more" aria-label="阅读全文：雨季的第十三日，与一杯冷泡茶">继续阅读 ⟶</a>
+                </article>
+
+                <!-- 分隔线，柔和过渡 -->
+                <hr class="separator">
+
+                <!-- 第二篇博客文章 -->
+                <article class="post-card">
+                    <div class="post-meta">
+                        <a href="#" class="post-category">阅读拾遗</a>
+                        <time class="post-date" datetime="2025-03-01">2025.03.01</time>
+                    </div>
+                    <h2 class="post-title">
+                        <a href="#">重读《斯通纳》——平凡即是不凡</a>
+                    </h2>
+                    <p class="post-excerpt">
+                        第三次翻开这本书，终于看见密苏里灰扑扑的光。斯通纳失败、沉默、未曾远行，但他守护了文学课，守护过一种诚实。四十三页他写道：「从这些与世隔绝的窗口，他看到了永恒。」我们不必成为英雄，能够感知便已富足。
+                    </p>
+                    <a href="#" class="read-more">继续阅读 ⟶</a>
+                </article>
+
+                <!-- 第三篇博客文章 -->
+                <article class="post-card">
+                    <div class="post-meta">
+                        <a href="#" class="post-category">暗房笔记</a>
+                        <time class="post-date" datetime="2025-02-18">2025.02.18</time>
+                    </div>
+                    <h2 class="post-title">
+                        <a href="#">柯达Portra 400 与黄昏菜市场</a>
+                    </h2>
+                    <p class="post-excerpt">
+                        一卷胶卷放了三个月，终于拍完。冲扫出来大多是糊的——卖藕粉的阿婆在动，红塑胶凳上的猫也在动。但喜欢那种流动的颗粒感，像记忆本身的质地。数码无法复现的，不是色彩，是等待显影的时间里，被放大的期待。
+                    </p>
+                    <a href="#" class="read-more">继续阅读 ⟶</a>
+                </article>
+
+                <!-- 第四篇博客文章 (示意更多内容) -->
+                <article class="post-card">
+                    <div class="post-meta">
+                        <a href="#" class="post-category">生活容器</a>
+                        <time class="post-date" datetime="2025-02-05">2025.02.05</time>
+                    </div>
+                    <h2 class="post-title">
+                        <a href="#">旧毛衣拆了，变成靠枕</a>
+                    </h2>
+                    <p class="post-excerpt">
+                        羊毛有些扎，是十年前妈妈织的，领口已磨薄。犹豫很久，还是拆了。绕线团的时候，想起她低着头、针线穿梭的样子。新靠枕放在沙发上，歪歪扭扭的针脚，反而更像拥抱。
+                    </p>
+                    <a href="#" class="read-more">继续阅读 ⟶</a>
+                </article>
+            </main>
+
+            <!-- 侧边栏区域 — 简介、精选、标签云 -->
+            <aside class="sidebar">
+                <!-- 作者/关于卡片 -->
+                <section>
+                    <h2>写作者</h2>
+                    <div class="avatar-placeholder">
+                        <span>✎</span>
+                    </div>
+                    <div class="bio">
+                        林栖，长居杭州。自由撰稿人，业余胶片暗房工。相信细小的、具体的事物里住着神性。这里记录书影、散步和厨房练习。
+                    </div>
+                    <a href="#" style="color: #735e56; font-size:0.95rem; text-decoration: underline 1.2px dotted #c8b2aa;">更多 →</a>
+                </section>
+
+                <!-- 精选推荐 / 近期热门手动置顶 -->
+                <section>
+                    <h2>精选文章</h2>
+                    <ul class="featured-list">
+                        <li>
+                            <a href="#">在湖边等一只翠鸟来<small>2025.03.10</small></a>
+                        </li>
+                        <li>
+                            <a href="#">深夜唱片架 · 爵士与雨声<small>2025.02.28</small></a>
+                        </li>
+                        <li>
+                            <a href="#">柿种与茶，冬季限定<small>2025.02.14</small></a>
+                        </li>
+                        <li>
+                            <a href="#">写给不「自律」的人<small>2025.01.30</small></a>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 话题标签云集 轻松浏览 -->
+                <section>
+                    <h2>常见絮语</h2>
+                    <div class="tag-cloud">
+                        <a href="#" class="tag">#电影</a>
+                        <a href="#" class="tag">#胶片</a>
+                        <a href="#" class="tag">#咖啡</a>
+                        <a href="#" class="tag">#散步学</a>
+                        <a href="#" class="tag">#京都</a>
+                        <a href="#" class="tag">#食谱</a>
+                        <a href="#" class="tag">#书评</a>
+                        <a href="#" class="tag">#家居</a>
+                        <a href="#" class="tag">#猫</a>
+                        <a href="#" class="tag">#雨天</a>
+                        <a href="#" class="tag">#诗歌</a>
+                        <a href="#" class="tag">#植物</a>
+                    </div>
+                </section>
+
+                <!-- 订阅提示，增加互动感 -->
+                <section style="background-color: #ede7e2;">
+                    <h2>通信</h2>
+                    <p style="margin-bottom: 18px; color: #4a403a;">不定时寄出「月亮的切片」，关于近期的书、声音与散步路线。</p>
+                    <!-- 模拟邮件订阅，纯占位装饰，无实际功能 -->
+                    <div style="display: flex; background: white; border-radius: 60px; padding: 4px; border:1px solid #dad2cb;">
+                        <span style="padding: 8px 16px; color: #7f6e66;">your@email</span>
+                        <span style="background: #b7a69e; color: white; padding: 8px 18px; border-radius: 60px; font-size:0.9rem;">订阅</span>
+                    </div>
+                    <p style="font-size:0.8rem; color:#7a716c; margin-top: 16px;">暂不启用邮件，仅示意 :)</p>
+                </section>
+            </aside>
+        </div>
+
+        <!-- 页脚区域 - 包含版权与次要导航 -->
+        <footer class="site-footer">
+            <div class="copyright">
+                © 2025 无声回响. 由纸笔与好奇心驱动
+            </div>
+            <div class="footer-links">
+                <a href="#">rss</a>
+                <a href="#">mastodon</a>
+                <a href="#">github</a>
+                <a href="#">旧版存档</a>
+            </div>
+        </footer>
+    </div>
+    <!-- 为了语义完整，添加一个小标注：博客首页index.html 极简设计 -->
+</body>
+</html>
